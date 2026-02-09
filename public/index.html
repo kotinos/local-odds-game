@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Bowl LX Bets</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Player Name Modal -->
+  <div id="nameModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>🎲 Welcome!</h2>
+      <p>Enter your name to start betting:</p>
+      <input type="text" id="nameInput" placeholder="Your Name" autocomplete="name">
+      <button id="nameSubmit" class="btn-primary">Let's Go!</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1>🏈 Super Bowl LX Bets</h1>
+      <div class="player-info">
+        <span class="connection-status" id="connectionStatus" title="Connection status">
+          <span class="status-dot"></span>
+        </span>
+        <span class="player-label">Playing as:</span>
+        <span class="player-name" id="currentPlayerName"></span>
+        <button id="changeNameBtn" class="btn-small">change</button>
+        <button id="adminBtn" class="btn-small admin-btn">🔐 Admin</button>
+        <button id="adminLogout" class="btn-small admin-btn" style="display: none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Session Ended Banner -->
+  <div id="sessionEndedBanner" class="session-ended-banner hidden">
+    🔒 Session has ended — all bets are final. Check the <strong>Settle Up</strong> tab for payment details.
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="questions">Questions</button>
+      <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+      <button class="tab-btn" data-tab="settleup">💸 Settle Up</button>
+    </div>
+
+    <!-- Questions Tab -->
+    <div id="questionsTab" class="tab-content active">
+      <!-- Create Question Form (Admin Only) -->
+      <div id="createQuestionSection" class="create-question-section" style="display: none;">
+        <h2>Create New Question</h2>
+        <form id="createQuestionForm">
+          <div class="form-group">
+            <label for="questionTitle">Question Title</label>
+            <input type="text" id="questionTitle" class="form-input" placeholder="e.g., Who will win Super Bowl LX?" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="questionType">Type</label>
+            <select id="questionType" class="form-select">
+              <option value="Winner">Winner</option>
+              <option value="Spread">Spread</option>
+              <option value="First Score">First Score</option>
+              <option value="Over/Under">Over/Under</option>
+              <option value="Prop">Prop Bet</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Options (minimum 2)</label>
+            <div id="optionsContainer"></div>
+            <button type="button" id="addOptionBtn" class="btn-secondary btn-small-margin">+ Add Option</button>
+          </div>
+          
+          <button type="submit" class="btn-primary">Create Question</button>
+        </form>
+      </div>
+
+      <div id="questionsContainer" class="questions-grid">
+        <div class="loading">Loading questions...</div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Tab -->
+    <div id="leaderboardTab" class="tab-content">
+      <div id="leaderboardContainer">
+        <div class="loading">Loading leaderboard...</div>
+      </div>
+    </div>
+
+    <!-- Settle Up Tab -->
+    <div id="settleupTab" class="tab-content">
+      <div id="settleupContainer">
+        <div class="loading">Loading settle-up data...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="stats">
+        <span id="activeQuestionsCount">0 active questions</span>
+        <span class="separator">•</span>
+        <span id="totalPotAmount">$0.00 in play</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Confirm Your Bet</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button id="confirmCancel" class="btn-secondary">Cancel</button>
+        <button id="confirmSubmit" class="btn-primary">Lock It In!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settle Modal (Admin) -->
+  <div id="settleModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Select Correct Answer</h3>
+      <p>Click the correct option to settle this question:</p>
+      <div id="settleOptionsContainer" class="settle-options"></div>
+      <button onclick="hideSettleModal()" class="btn-secondary btn-small-margin">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Player Details Modal -->
+  <div id="playerModal" class="modal hidden">
+    <div class="modal-content player-modal-content">
+      <div id="playerModalBody">
+        <div class="loading">Loading…</div>
+      </div>
+      <button id="playerModalClose" class="btn-secondary btn-small-margin">Close</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
